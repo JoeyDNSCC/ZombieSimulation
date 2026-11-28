@@ -1,6 +1,12 @@
 #include <iostream>
 
+#include "City.h"
+
+using namespace std;
+
 int main() {
-    std::cout << "Hello, World!" << std::endl;
+    auto gameBoard = City();
+    cout << gameBoard << endl;
+
     return 0;
 }
