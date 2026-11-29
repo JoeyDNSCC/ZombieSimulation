@@ -9,7 +9,7 @@ protected:
     int breedCounter;
 
 public:
-    Zombie();
+    Zombie(City* city, int x, int y);
     void turn() override;
     void move();
     void eat();

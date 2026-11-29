@@ -4,9 +4,12 @@
 
 
 class Human : public Organism {
-public:
+protected:
     int recruitCounter;
-    Human();
+
+public:
+    Human(City* city, int x, int y);
+
     void turn() override;
     void move();
     void recruit();

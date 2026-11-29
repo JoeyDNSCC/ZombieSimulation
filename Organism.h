@@ -12,16 +12,19 @@ class City;
 
 class Organism {
 protected:
-    int x;
-    int y;
+    int x, y;
     bool moved;
+    char type;
 
+    City* city;
 
 public:
-    Organism();
-    //Organism(City* city, int size);
+    //Organism();
+    Organism(City* city, int x, int y);
     virtual ~Organism() = default;
     virtual void turn() = 0;
+
+    char getType() const;
 
     friend ostream& operator<<(ostream &output, Organism *organism );
 };

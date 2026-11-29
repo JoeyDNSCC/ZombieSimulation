@@ -1,7 +1,3 @@
-//
-// Created by wolph on 11/28/2026.
-//
-
 #include "City.h"
 
 #include "Organism.h"
@@ -18,14 +14,27 @@ City::~City() {
     }
 }
 
-ostream& operator<<(ostream& output, City& city) {
+Organism *City::getOrganism(int x, int y) const {
+    if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE) {
+        return nullptr;
+    }
+    return grid[y][x];
+}
+
+ostream& operator<<(ostream& output, const City& city) {
 
     for (auto & row : city.grid) {
         for (const auto & cel : row) {
 
-            output << (cel == nullptr ? "-" : "o"); // just temporary
+            if (cel != nullptr) {
+                output << (cel->getType());
+            } else {
+                output << '-';
+            }
+
+            output << ' ';
         }
-        output << "\n";
+        output << '\n';
     }
 
     return output;
