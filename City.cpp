@@ -1,18 +1,20 @@
-#include "City.h"
+#include <iostream>
+#include <windows.h>
+#include <conio.h>
 
+#include "City.h"
 #include "Organism.h"
 
 City::City() : grid{}, generation(0) {
 
 }
-City::~City() { // this resets the city to empty, rather than deleting it (untested)
+City::~City() {
     for (auto & row : grid) {
         for (auto & cel : row) {
             delete cel;
             cel = nullptr;
         }
     }
-    generation = 0;
 }
 
 Organism* City::getOrganism(const int x, const int y) const {
@@ -24,7 +26,7 @@ Organism* City::getOrganism(const int x, const int y) const {
 
 void City::setOrganism(Organism *organism, const int x, const int y) {
     if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE) {
-        cout << "cannot set organism outside grid";
+        std::cout << "cannot set organism outside grid";
     } else {
 
         grid[y][x] = organism;
@@ -57,7 +59,7 @@ int City::countType(const char type) {
     int count = 0;
     for (auto &row: grid) {
         for (const auto & cel: row) {
-            if (cel->getType() == type) {
+            if (cel != nullptr && cel->getType() == type) {
                 count++;
             }
         }
@@ -65,19 +67,35 @@ int City::countType(const char type) {
     return count;
 }
 
+
 int City::getGeneration() const {return generation;}
 
-ostream& operator<<(ostream& output, const City& city) {
+
+static void Col(const int c)
+{
+    const HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    SetConsoleTextAttribute(hConsole, c);
+}
+
+std::ostream& operator<<(std::ostream& output, const City& city) {
 
     for (auto & row : city.grid) {
         for (const auto & cel : row) {
 
             if (cel != nullptr) {
-                output << (cel->getType());
-            } else {
-                output << '-';
-            }
+                const char type = cel->getType();
 
+                if (type == ZOMBIE_CH) {
+                    Col(12);
+                } else if (type == HUMAN_CH) {
+                    Col(3);
+                }
+
+                output << (type);
+            } else {
+                output << SPACE_CH;
+            }
+            Col(7);
             output << ' ';
         }
         output << '\n';

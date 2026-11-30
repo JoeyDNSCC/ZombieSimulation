@@ -1,7 +1,3 @@
-//
-// Created by wolph on 11/28/2026.
-//
-
 #ifndef ZOMBIES_CITY_H
 #define ZOMBIES_CITY_H
 
