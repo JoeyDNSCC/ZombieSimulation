@@ -14,11 +14,52 @@ City::~City() {
     }
 }
 
-Organism *City::getOrganism(int x, int y) const {
+Organism* City::getOrganism(const int x, const int y) const {
     if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE) {
         return nullptr;
     }
     return grid[y][x];
+}
+
+void City::setOrganism(Organism *organism, const int x, const int y) {
+    if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE) {
+        cout << "cannot set organism outside grid";
+    } else {
+
+        grid[y][x] = organism;
+    }
+}
+
+void City::step() {
+    for (auto &row: grid) {
+        for (const auto &cel: row) {
+            if (cel != nullptr) {
+                cel->turn();
+            }
+        }
+    }
+}
+
+void City::reset() {
+    for (auto &row: grid) {
+        for (auto &cel: row) {
+            if (cel != nullptr) {
+                cel->
+            }
+        }
+    }
+}
+
+int City::countType(const char type) {
+    int count = 0;
+    for (auto &row: grid) {
+        for (const auto & cel: row) {
+            if (cel->getType() == type) {
+                count++;
+            }
+        }
+    }
+    return count;
 }
 
 ostream& operator<<(ostream& output, const City& city) {

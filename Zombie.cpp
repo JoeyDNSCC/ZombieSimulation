@@ -9,9 +9,10 @@
 #include "City.h"
 #include "GameSpecs.h"
 
-Zombie::Zombie(City* city, int x, int y) : Organism(city, x, y) {
+Zombie::Zombie(City* city) : Organism(city) {
     breedCounter = 0;
     starveCounter = 0;
+    this->setType(ZOMBIE_CH);
 }
 
 void Zombie::turn() {
@@ -30,7 +31,7 @@ void Zombie::turn() {
     }
     // randomize targets to prevent bias in move patterns
     unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
-    std::shuffle(targets.begin(),targets.end(),std::default_random_engine(seed));
+    ranges::shuffle(targets,std::default_random_engine(seed));
 
     for (auto target: targets) {
         // if target human, eat()

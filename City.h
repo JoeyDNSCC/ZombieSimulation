@@ -23,11 +23,11 @@ public:
     ~City();
 
     [[nodiscard]] Organism* getOrganism(int x, int y) const;
-    // void setOrganism(Organism* organism, int x, int y);
+    void setOrganism(Organism* organism, int x, int y);
 
-    // void step(); //includes all actions except reset, counting, and printing in this solution.
-    // void reset();
-    // int countType(char);
+    void step(); //includes all actions except reset, counting, and printing in this solution.
+    void reset();
+    int countType(char);
 
     friend ostream& operator<<(ostream& output, const City& city);
 };

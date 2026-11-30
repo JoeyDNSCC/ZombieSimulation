@@ -3,13 +3,14 @@
 #include "Organism.h"
 
 
-class Zombie : Organism {
+class Zombie : public Organism {
 protected:
     int starveCounter;
     int breedCounter;
 
 public:
-    Zombie(City* city, int x, int y);
+    explicit Zombie(City *city);
+
     void turn() override;
     void move();
     void eat();

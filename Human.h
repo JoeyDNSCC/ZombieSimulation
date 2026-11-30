@@ -8,7 +8,7 @@ protected:
     int recruitCounter;
 
 public:
-    Human(City* city, int x, int y);
+    explicit Human(City* city);
 
     void turn() override;
     void move();
