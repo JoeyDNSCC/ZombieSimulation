@@ -29,6 +29,8 @@ public:
     void reset();
     int countType(char);
 
+    [[nodiscard]] int getGeneration() const;
+
     friend ostream& operator<<(ostream& output, const City& city);
 };
 

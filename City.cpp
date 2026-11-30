@@ -5,13 +5,14 @@
 City::City() : grid{}, generation(0) {
 
 }
-City::~City() {
+City::~City() { // this resets the city to empty, rather than deleting it (untested)
     for (auto & row : grid) {
         for (auto & cel : row) {
             delete cel;
             cel = nullptr;
         }
     }
+    generation = 0;
 }
 
 Organism* City::getOrganism(const int x, const int y) const {
@@ -38,16 +39,18 @@ void City::step() {
             }
         }
     }
+    generation++;
 }
 
 void City::reset() {
     for (auto &row: grid) {
         for (auto &cel: row) {
             if (cel != nullptr) {
-                cel->
+                cel->setMoved(false);
             }
         }
     }
+
 }
 
 int City::countType(const char type) {
@@ -61,6 +64,8 @@ int City::countType(const char type) {
     }
     return count;
 }
+
+int City::getGeneration() const {return generation;}
 
 ostream& operator<<(ostream& output, const City& city) {
 

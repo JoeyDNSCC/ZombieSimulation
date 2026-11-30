@@ -1,31 +1,31 @@
 #include <iostream>
+#include <chrono>
 
 #include "City.h"
 #include "Zombie.h"
 
 using namespace std;
+using namespace std::chrono;
 
 int main() {
-    double counter = 0;
-    clock_t startTime = clock();
-    clock_t previousTime = startTime;
-    auto gameBoard = City();
-    while(gameBoard.generation < ITERATIONS){
-        startTime = clock();
-        counter += startTime - previousTime;
+    auto startTime = steady_clock::now();
+    auto previousTime = steady_clock::now();
+    auto counter = milliseconds(0);
+
+    auto city = City();
+
+    while(city.getGeneration() < ITERATIONS){
+        startTime = steady_clock::now();
+        counter += duration_cast<milliseconds>(startTime - previousTime);
         previousTime = startTime;
-        if(counter>INTERVAL * CLOCKS_PER_SEC)
-        {
-            counter -= INTERVAL * CLOCKS_PER_SEC;
-            cout << "tick" << endl;
+
+        if (counter >= static_cast<milliseconds>(INTERVAL)) {
+            counter -= static_cast<milliseconds>(INTERVAL);
+
+            city.reset();
+            city.step();
+
         }
     }
-
-    auto gameBoard = City();
-    cout << gameBoard << endl;
-
-    auto z1 = Zombie(&gameBoard);
-    gameBoard.setOrganism(&z1, 12, 5);
-    cout << gameBoard << endl;
     return 0;
 }
