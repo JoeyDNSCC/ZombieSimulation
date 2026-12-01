@@ -82,20 +82,22 @@ std::ostream& operator<<(std::ostream& output, const City& city) {
     for (auto & row : city.grid) {
         for (const auto & cel : row) {
 
+            output << ' ';
+
             if (cel != nullptr) {
                 const char type = cel->getType();
 
                 if (type == ZOMBIE_CH) {
-                    Col(12);
+                    Col(ZOMBIE_COLOR);
                 } else if (type == HUMAN_CH) {
-                    Col(3);
+                    Col(HUMAN_COLOR);
                 }
 
                 output << (type);
             } else {
+                Col(DASH_COLOR);
                 output << SPACE_CH;
             }
-            Col(7);
             output << ' ';
         }
         output << '\n';

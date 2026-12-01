@@ -30,8 +30,9 @@ int main() {
     auto counter = milliseconds(0);
 
     auto city = City();
-    setBoard<Human>(city, HUMAN_STARTCOUNT);
     setBoard<Zombie>(city, ZOMBIE_STARTCOUNT);
+    setBoard<Human>(city, HUMAN_STARTCOUNT);
+
 
     cout << city;
 

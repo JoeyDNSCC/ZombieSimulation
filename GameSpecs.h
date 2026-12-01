@@ -6,17 +6,17 @@
 #define ZOMBIES_GAMESPECS_H
 
 
-const int GRIDSIZE = 20; // size of the square grid
-const int HUMAN_STARTCOUNT = 100; // inital Humans
-const int ZOMBIE_STARTCOUNT = 5; //initial Zombie count
-const int HUMAN_BREED = 3; // steps until an Human breeds
-const int ZOMBIE_BREED = 8; // steps until an Zombie breeds
-const int ZOMBIE_STARVE = 3; // steps until a Zombie starves and converts back
-const char HUMAN_CH = 111;//72 "H"// ascii for Human
-const char SPACE_CH = 45; // "-" ascii dash for empty elements
-const char ZOMBIE_CH = 90;//90 "Z"// ascii for zombie
-const int INTERVAL = 300; // millisecond pause between city steps
-const int ITERATIONS = 1000; // max number of steps
+constexpr int GRIDSIZE = 20; // size of the square grid
+constexpr int HUMAN_STARTCOUNT = 100; // inital Humans
+constexpr int ZOMBIE_STARTCOUNT = 5; //initial Zombie count
+constexpr int HUMAN_BREED = 3; // steps until an Human breeds
+constexpr int ZOMBIE_BREED = 8; // steps until an Zombie breeds
+constexpr int ZOMBIE_STARVE = 3; // steps until a Zombie starves and converts back
+constexpr char HUMAN_CH = 111;//72 "H"// ascii for Human
+constexpr char SPACE_CH = 45; // "-" ascii dash for empty elements
+constexpr char ZOMBIE_CH = 90;//90 "Z"// ascii for zombie
+constexpr int INTERVAL = 300; // millisecond pause between city steps
+constexpr int ITERATIONS = 1000; // max number of steps
 
 //Colors
 //0  = black				//9  = bright blue
@@ -29,8 +29,8 @@ const int ITERATIONS = 1000; // max number of steps
 //7  = white regular		//16+ = solid blocks
 //8  = white pale
 
-const int HUMAN_COLOR = 3; // turquoise
-const int ZOMBIE_COLOR = 14; // bright yellow
-const int DASH_COLOR = 8; // pale white
+constexpr int HUMAN_COLOR = 3; // turquoise
+constexpr int ZOMBIE_COLOR = 14; // bright yellow
+constexpr int DASH_COLOR = 8; // pale white
 
 #endif //ZOMBIES_GAMESPECS_H
