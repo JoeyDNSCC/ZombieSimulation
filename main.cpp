@@ -10,37 +10,28 @@
 using namespace std;
 using namespace std::chrono;
 
+// https://stackoverflow.com/questions/1474416/c-passing-a-class-as-a-parameter
+template <typename organism>
+static void setBoard(City& city, const int numOrganisms) {
+    for (int i = 0; i < numOrganisms; i++) {
+        int startPosition;
+
+        do {
+            startPosition = rand() % (GRIDSIZE * GRIDSIZE);
+        } while (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr);
+
+        city.setOrganism(new organism(&city), startPosition % GRIDSIZE, startPosition / GRIDSIZE);
+    }
+}
+
 int main() {
     auto startTime = steady_clock::now();
     auto previousTime = steady_clock::now();
     auto counter = milliseconds(0);
 
     auto city = City();
-
-    for (int i = 0; i < HUMAN_STARTCOUNT; i++) {
-        int startPosition;
-        bool isOccupied;
-        do {
-            isOccupied = false;
-            startPosition = rand() % (GRIDSIZE * GRIDSIZE);
-            if (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr) {
-                isOccupied = true;
-            }
-        } while (isOccupied);
-        city.setOrganism(new Human(&city), startPosition % GRIDSIZE, startPosition / GRIDSIZE);
-    }
-    for (int i = 0; i < ZOMBIE_STARTCOUNT; i++) {
-        int startPosition;
-        bool isOccupied;
-        do {
-            isOccupied = false;
-            startPosition = rand() % (GRIDSIZE * GRIDSIZE);
-            if (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr) {
-                isOccupied = true;
-            }
-        } while (isOccupied);
-        city.setOrganism(new Zombie(&city), startPosition % GRIDSIZE, startPosition / GRIDSIZE);
-    }
+    setBoard<Human>(city, HUMAN_STARTCOUNT);
+    setBoard<Zombie>(city, ZOMBIE_STARTCOUNT);
 
     cout << city;
 
