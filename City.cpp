@@ -35,13 +35,14 @@ void City::setOrganism(Organism *organism, const int x, const int y) {
     if (organism != nullptr) {
         organism->setY(y);
         organism->setX(x);
+        organism->setMoved(true);
     }
 }
 
 void City::step() {
     for (auto &row: grid) {
         for (const auto &cel: row) {
-            if (cel != nullptr) {
+            if (cel != nullptr && !cel->getMoved()) {
                 cel->turn();
             }
         }
@@ -111,4 +112,4 @@ std::ostream& operator<<(std::ostream& output, const City& city) {
     return output;
 }
 
-std::mt19937 City::getRNG() const {return rng;}
+std::mt19937& City::getRNG() {return rng;}

@@ -47,9 +47,11 @@ void Human::move() {
     for (const auto [organism, x, y]: targets) {
 
         if (organism == nullptr) {
-            city->setOrganism(nullptr, x, y);
+            city->setOrganism(nullptr, this->x, this->y);
             city->setOrganism(this, x, y);
+            break;
         }
+
     }
 }
 
@@ -57,15 +59,17 @@ void Human::recruit() {
     if (recruitCounter < HUMAN_BREED) {
         recruitCounter++;
     } else {
-        vector<Organism*> targets;
+        vector<Target> targets;
 
         for (int row = y - 1; row < y + 2; row++) {
             for (int col = x - 1; col < x + 2; col++) {
 
                 if (row == y && col == x)
                     continue;
+                if (col < 0 || col >= GRIDSIZE ||row < 0 || row >= GRIDSIZE)
+                    continue;
                 if (row == y || col == x)
-                    targets.push_back(city->getOrganism(col,row));
+                    targets.push_back({.organism = city->getOrganism(col,row), .x = col, .y = row});
 
             }
         }
@@ -74,12 +78,13 @@ void Human::recruit() {
         // std::shuffle(targets.begin(),targets.end(),std::default_random_engine(seed));
         ranges::shuffle(targets, city->getRNG());
         
-        for (const auto target: targets) {
-
-            if (target == nullptr) {
-                city->setOrganism(this, target->getX(), target->getY());
+        for (const auto [organism, x, y]: targets) {
+            if (organism == nullptr) {
+                city->setOrganism(new Human(city), x, y);
+                recruitCounter = 0;
+                break;
             }
         }
-        recruitCounter = 0;
+
     }
 }

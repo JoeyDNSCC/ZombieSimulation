@@ -29,10 +29,9 @@ public:
     int countType(char);
 
     [[nodiscard]] int getGeneration() const;
-
     friend ostream& operator<<(ostream& output, const City& city);
 
-    std::mt19937 getRNG() const;
+    std::mt19937& getRNG();
 };
 
 

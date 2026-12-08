@@ -65,9 +65,9 @@ void Zombie::turn() {
                 breedTargets.push_back({.organism = city->getOrganism(col, row), .x = col, .y = row});
             }
         }
-        ranges::shuffle(targets, city->getRNG());
+        ranges::shuffle(breedTargets, city->getRNG());
         for (const auto [organism, x, y]: breedTargets) {
-            if (organism == nullptr) {
+            if (organism != nullptr && organism->getType() == HUMAN_CH) {
                 breed(x, y);
                 break;
             }
@@ -91,6 +91,9 @@ void Zombie::eat(const int x, const int y) {
 }
 
 void Zombie::breed(int x, int y) {
+    Organism* target = city->getOrganism(x, y);
+    delete target;
+
     city->setOrganism(new Zombie(city), x, y);
     breedCounter = 0;
 }

@@ -1,6 +1,7 @@
 #include <iostream>
 #include <chrono>
 #include <random>
+#include <thread>
 
 #include "City.h"
 #include "Human.h"
@@ -35,32 +36,38 @@ int main() {
     auto previousTime = steady_clock::now();
     auto counter = milliseconds(0);
 
-    auto city = City();
+    City city = City();
     setBoard<Zombie>(city, ZOMBIE_STARTCOUNT);
     setBoard<Human>(city, HUMAN_STARTCOUNT);
 
-
-    cout << city;
-    cout << "Humans: " << city.countType(HUMAN_CH) << endl;
-    cout << "Zombies: " << city.countType(ZOMBIE_CH) << endl;
-
-
-
-/*
     while(city.getGeneration() < ITERATIONS) {
         startTime = steady_clock::now();
         counter += duration_cast<milliseconds>(startTime - previousTime);
         previousTime = startTime;
 
-        if (counter >= static_cast<milliseconds>(INTERVAL)) {
-            counter -= static_cast<milliseconds>(INTERVAL);
+        if (counter >= milliseconds(INTERVAL)) {
+            counter -= milliseconds(INTERVAL);
 
             city.reset();
             city.step();
-            // entity counts & ELE check
-            cout << city << endl;
+
+            const int hCount = city.countType(HUMAN_CH);
+            const int zCount = city.countType(ZOMBIE_CH);
+
+            if (hCount == 0 || zCount == 0) {
+                cout << "ELE happened" << endl;
+                break;
+            }
+
+            system("cls");
+            cout << "Generation: " << city.getGeneration() << '\n';
+            cout << city << '\n';
+            cout << "Humans: " << hCount << "\n";
+            cout << "Zombies: " << zCount << "\n";
+            cout.flush();
+
         }
+        std::this_thread::sleep_for(milliseconds(1));
     }
-*/
     return 0;
 }
