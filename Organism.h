@@ -21,6 +21,9 @@ public:
     virtual void turn() = 0;
 
     [[nodiscard]] char getType() const;
+    [[nodiscard]] int getX() const;
+    [[nodiscard]] int getY() const;
+    [[nodiscard]] bool getMoved() const;
     void setX(int X);
     void setY(int Y);
     void setType(char t);

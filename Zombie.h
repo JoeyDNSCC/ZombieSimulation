@@ -12,9 +12,9 @@ public:
     explicit Zombie(City *city);
 
     void turn() override;
-    void move();
-    void eat();
-    void breed();
+    void move(int x, int y);
+    void eat(int x, int y);
+    void breed(int x, int y);
     void starve();
 };
 

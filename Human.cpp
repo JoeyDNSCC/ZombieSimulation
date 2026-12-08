@@ -1,11 +1,18 @@
 #include "Human.h"
 
+#include <algorithm>
 #include <chrono>
-#include <cstdlib>
 #include <random>
 #include <vector>
 
 #include "City.h"
+namespace {
+    struct Target {
+        Organism* organism;
+        int x;
+        int y;
+    };
+}
 
 Human::Human(City* city) : Organism(city) {
     recruitCounter = 0;
@@ -13,29 +20,35 @@ Human::Human(City* city) : Organism(city) {
 }
 
 void Human::turn() {
-
+    move();
+    recruit();
+    moved = true;
 }
 
 void Human::move() {
-    vector<Organism*> targets;
+    vector<Target> targets;
 
-    for (int r = y - 1; r < y + 2; r++) {
-        for (int c = x - 1; c < x + 2; c++) {
+    for (int row = y - 1; row < y + 2; row++) {
+        for (int col = x - 1; col < x + 2; col++) {
 
-            if (r == y && c == x)
+            if (row == y && col == x)
                 continue;
-            if (r == y || c == x)
-                targets.push_back(city->getOrganism(c,r));
-
+            if (col < 0 || col >= GRIDSIZE ||row < 0 || row >= GRIDSIZE)
+                continue;
+            if (row == y || col == x)
+                targets.push_back({.organism = city->getOrganism(col,row), .x = col, .y = row});
         }
     }
     // randomize targets to prevent bias in move patterns
-    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
-    std::shuffle(targets.begin(),targets.end(),std::default_random_engine(seed));
+    // const unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+    // std::shuffle(targets.begin(),targets.end(),std::default_random_engine(seed));
+    ranges::shuffle(targets, city->getRNG());
 
-    for (auto t: targets) {
-        if (t == nullptr) {
-            // go there
+    for (const auto [organism, x, y]: targets) {
+
+        if (organism == nullptr) {
+            city->setOrganism(nullptr, x, y);
+            city->setOrganism(this, x, y);
         }
     }
 }
@@ -44,7 +57,29 @@ void Human::recruit() {
     if (recruitCounter < HUMAN_BREED) {
         recruitCounter++;
     } else {
-        // spawn human
+        vector<Organism*> targets;
+
+        for (int row = y - 1; row < y + 2; row++) {
+            for (int col = x - 1; col < x + 2; col++) {
+
+                if (row == y && col == x)
+                    continue;
+                if (row == y || col == x)
+                    targets.push_back(city->getOrganism(col,row));
+
+            }
+        }
+        // randomize targets to prevent bias in move patterns
+        // const unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+        // std::shuffle(targets.begin(),targets.end(),std::default_random_engine(seed));
+        ranges::shuffle(targets, city->getRNG());
+        
+        for (const auto target: targets) {
+
+            if (target == nullptr) {
+                city->setOrganism(this, target->getX(), target->getY());
+            }
+        }
         recruitCounter = 0;
     }
 }

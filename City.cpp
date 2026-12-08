@@ -27,9 +27,14 @@ Organism* City::getOrganism(const int x, const int y) const {
 void City::setOrganism(Organism *organism, const int x, const int y) {
     if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE) {
         std::cout << "cannot set organism outside grid";
-    } else {
+        return;
+    }
 
-        grid[y][x] = organism;
+    grid[y][x] = organism;
+
+    if (organism != nullptr) {
+        organism->setY(y);
+        organism->setX(x);
     }
 }
 
@@ -46,7 +51,7 @@ void City::step() {
 
 void City::reset() {
     for (auto &row: grid) {
-        for (auto &cel: row) {
+        for (const auto &cel: row) {
             if (cel != nullptr) {
                 cel->setMoved(false);
             }
@@ -71,9 +76,9 @@ int City::countType(const char type) {
 int City::getGeneration() const {return generation;}
 
 
-static void Col(const int c)
+static void setColor(const int c)
 {
-    const HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
     SetConsoleTextAttribute(hConsole, c);
 }
 
@@ -88,20 +93,22 @@ std::ostream& operator<<(std::ostream& output, const City& city) {
                 const char type = cel->getType();
 
                 if (type == ZOMBIE_CH) {
-                    Col(ZOMBIE_COLOR);
+                    setColor(ZOMBIE_COLOR);
                 } else if (type == HUMAN_CH) {
-                    Col(HUMAN_COLOR);
+                    setColor(HUMAN_COLOR);
                 }
 
                 output << (type);
             } else {
-                Col(DASH_COLOR);
+                setColor(DASH_COLOR);
                 output << SPACE_CH;
             }
             output << ' ';
         }
         output << '\n';
     }
-
+    setColor(7);
     return output;
 }
+
+std::mt19937 City::getRNG() const {return rng;}

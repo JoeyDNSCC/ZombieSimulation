@@ -5,7 +5,7 @@
 
 class Human : public Organism {
 protected:
-    int recruitCounter;
+    int recruitCounter{};
 
 public:
     explicit Human(City* city);

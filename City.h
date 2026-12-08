@@ -2,6 +2,8 @@
 #define ZOMBIES_CITY_H
 
 #include <iostream>
+#include <random>
+
 #include "GameSpecs.h"
 
 using namespace std;
@@ -13,6 +15,7 @@ class City {
 protected:
     Organism* grid[GRIDSIZE][GRIDSIZE];
     int generation; // number of ticks passed
+    std::mt19937 rng{std::random_device{}()};
 
 public:
     City();
@@ -28,6 +31,8 @@ public:
     [[nodiscard]] int getGeneration() const;
 
     friend ostream& operator<<(ostream& output, const City& city);
+
+    std::mt19937 getRNG() const;
 };
 
 

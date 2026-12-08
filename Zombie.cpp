@@ -4,10 +4,18 @@
 #include <random>
 #include <vector>
 #include <algorithm>
-#include <random>
 
 #include "City.h"
 #include "GameSpecs.h"
+#include "Human.h"
+
+namespace {
+    struct Target {
+        Organism* organism;
+        int x;
+        int y;
+    };
+}
 
 Zombie::Zombie(City* city) : Organism(city) {
     breedCounter = 0;
@@ -16,58 +24,82 @@ Zombie::Zombie(City* city) : Organism(city) {
 }
 
 void Zombie::turn() {
-    // get targets
-    std::vector<Organism*> targets;
-
-    for (int r = y - 1; r < y + 2; r++) {
-        for (int c = x - 1; c < x + 2; c++) {
-
-            if (r == y && c == x)
-                continue;
-
-            targets.push_back(city->getOrganism(c,r));
-
+    std::vector<Target> targets;
+    for (int row = y - 1; row < y + 2; row++) {
+        for (int col = x - 1; col < x + 2; col++) {
+            if (row == y && col == x) continue;
+            if (col < 0 || col >= GRIDSIZE || row < 0 || row >= GRIDSIZE) continue;
+            targets.push_back({.organism = city->getOrganism(col, row), .x = col, .y = row});
         }
     }
     // randomize targets to prevent bias in move patterns
-    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
-    ranges::shuffle(targets,std::default_random_engine(seed));
+    ranges::shuffle(targets, city->getRNG());
 
-    for (auto target: targets) {
-        // if target human, eat()
+    bool eaten = false;
+    for (const auto [organism, x, y]: targets) {
+        if (organism != nullptr && organism->getType() == HUMAN_CH) {
+            eat(x, y);
+            eaten = true;
+            break;
+        }
+    }
+    if (!eaten) {
+        for (const auto [organism, x, y]: targets) {
+            if (organism == nullptr) {
+                move(x, y);
+                break;
+            }
+        }
     }
 
-    // if no humans, move()
-
-    // both cases should call move()
-    // then
-    // move() should call eat()
-    //
-    // maybe targeting shld happen in move()
-}
-void Zombie::move() {
-
-}
-
-void Zombie::eat() {
-    // move into human space
-    // destroy human
-    // set starve counter to 0
-}
-
-void Zombie::breed() {
     if (breedCounter < ZOMBIE_BREED) {
         breedCounter++;
     } else {
-        // spawn zombie in random adjacent empty space
-        breedCounter = 0;
+        std::vector<Target> breedTargets;
+
+        for (int row = y - 1; row < y + 2; row++) {
+            for (int col = x - 1; col < x + 2; col++) {
+                if (row == y && col == x) continue;
+                if (col < 0 || col >= GRIDSIZE || row < 0 || row >= GRIDSIZE) continue;
+
+                breedTargets.push_back({.organism = city->getOrganism(col, row), .x = col, .y = row});
+            }
+        }
+        ranges::shuffle(targets, city->getRNG());
+        for (const auto [organism, x, y]: breedTargets) {
+            if (organism == nullptr) {
+                breed(x, y);
+                break;
+            }
+        }
     }
+    moved = true;
+    starve();
+}
+void Zombie::move(const int x, const int y) {
+    city->setOrganism(nullptr, this->x, this->y);
+    city->setOrganism(this, x, y);
+}
+
+void Zombie::eat(const int x, const int y) {
+    Organism* target = city->getOrganism(x, y);
+    delete target;
+
+    city->setOrganism(nullptr, this->x, this->y);
+    city->setOrganism(this, x, y);
+    starveCounter = 0;
+}
+
+void Zombie::breed(int x, int y) {
+    city->setOrganism(new Zombie(city), x, y);
+    breedCounter = 0;
 }
 
 void Zombie::starve() {
     if (starveCounter < ZOMBIE_STARVE) {
         starveCounter ++;
     } else {
-        //destroy zombie
+        city->setOrganism(new Human(city), x, y);
+        delete this;
     }
 }

@@ -1,7 +1,6 @@
 #include <iostream>
 #include <chrono>
 #include <random>
-#include <cstdlib>
 
 #include "City.h"
 #include "Human.h"
@@ -13,11 +12,18 @@ using namespace std::chrono;
 // https://stackoverflow.com/questions/1474416/c-passing-a-class-as-a-parameter
 template <typename organism>
 static void setBoard(City& city, const int numOrganisms) {
+    //https://cplusplus.com/reference/random/
+    //https://www.w3schools.com/cpp/cpp_ref_random.asp
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+
+    std::uniform_int_distribution<> dist(0, GRIDSIZE * GRIDSIZE - 1);
+
     for (int i = 0; i < numOrganisms; i++) {
         int startPosition;
 
         do {
-            startPosition = rand() % (GRIDSIZE * GRIDSIZE);
+            startPosition = dist(gen);
         } while (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr);
 
         city.setOrganism(new organism(&city), startPosition % GRIDSIZE, startPosition / GRIDSIZE);
@@ -35,6 +41,10 @@ int main() {
 
 
     cout << city;
+    cout << "Humans: " << city.countType(HUMAN_CH) << endl;
+    cout << "Zombies: " << city.countType(ZOMBIE_CH) << endl;
+
+
 
 /*
     while(city.getGeneration() < ITERATIONS) {
