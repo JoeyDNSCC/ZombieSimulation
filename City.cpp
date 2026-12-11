@@ -5,9 +5,8 @@
 #include "City.h"
 #include "Organism.h"
 
-City::City() : grid{}, generation(0) {
+City::City() : grid{}, generation(0) {}
 
-}
 City::~City() {
     for (auto & row : grid) {
         for (auto & cel : row) {
@@ -58,7 +57,6 @@ void City::reset() {
             }
         }
     }
-
 }
 
 int City::countType(const char type) {

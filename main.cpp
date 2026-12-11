@@ -31,12 +31,14 @@ static void setBoard(City& city, const int numOrganisms) {
     }
 }
 
+ostream operator<<(const ostream & lhs, const stringstream & rhs);
+
 int main() {
     auto startTime = steady_clock::now();
     auto previousTime = steady_clock::now();
     auto counter = milliseconds(0);
 
-    City city = City();
+    City city;
     setBoard<Zombie>(city, ZOMBIE_STARTCOUNT);
     setBoard<Human>(city, HUMAN_STARTCOUNT);
 

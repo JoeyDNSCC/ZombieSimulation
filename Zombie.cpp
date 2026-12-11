@@ -98,6 +98,7 @@ void Zombie::breed(int x, int y) {
     breedCounter = 0;
 }
 
+//TO-DO: replace self deletion with a replaceOrganism() function to handle it safely from City
 void Zombie::starve() {
     if (starveCounter < ZOMBIE_STARVE) {
         starveCounter ++;

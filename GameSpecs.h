@@ -12,11 +12,11 @@ constexpr int ZOMBIE_STARTCOUNT = 5; //initial Zombie count
 constexpr int HUMAN_BREED = 3; // steps until an Human breeds
 constexpr int ZOMBIE_BREED = 8; // steps until an Zombie breeds
 constexpr int ZOMBIE_STARVE = 3; // steps until a Zombie starves and converts back
-constexpr char HUMAN_CH = 111;//72 "H"// ascii for Human
+constexpr char HUMAN_CH = 72;//72 "H"// ascii for Human || 111 "o"
 constexpr char SPACE_CH = 45; // "-" ascii dash for empty elements
 constexpr char ZOMBIE_CH = 90;//90 "Z"// ascii for zombie
-constexpr int INTERVAL = 300; // millisecond pause between city steps
-constexpr int ITERATIONS = 1000; // max number of steps
+constexpr int INTERVAL = 100; // millisecond pause between city steps
+constexpr int ITERATIONS = 5000; // max number of steps
 
 //Colors
 //0  = black				//9  = bright blue
