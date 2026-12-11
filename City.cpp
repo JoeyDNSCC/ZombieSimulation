@@ -6,8 +6,8 @@
 #include "Organism.h"
 
 City::City() : grid{}, generation(0) {
-
 }
+
 City::~City() {
     for (auto & row : grid) {
         for (auto & cel : row) {
