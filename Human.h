@@ -6,6 +6,8 @@
 class Human : public Organism {
 protected:
     int recruitCounter{};
+    bool hiding = false;
+    int hideCounter = 0;
 
 public:
     explicit Human(City* city);
@@ -13,6 +15,7 @@ public:
     void turn() override;
     void move();
     void recruit();
+    void hide();
 };
 
 

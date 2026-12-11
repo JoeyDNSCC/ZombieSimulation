@@ -9,14 +9,19 @@
 constexpr int GRIDSIZE = 20; // size of the square grid
 constexpr int HUMAN_STARTCOUNT = 100; // inital Humans
 constexpr int ZOMBIE_STARTCOUNT = 5; //initial Zombie count
-constexpr int HUMAN_BREED = 3; // steps until an Human breeds
-constexpr int ZOMBIE_BREED = 8; // steps until an Zombie breeds
-constexpr int ZOMBIE_STARVE = 3; // steps until a Zombie starves and converts back
-constexpr char HUMAN_CH = 72;//72 "H"// ascii for Human || 111 "o"
+constexpr int HUMAN_BREED = 0; // steps until an Human breeds
+constexpr int ZOMBIE_BREED = 5; // steps until an Zombie breeds
+constexpr int ZOMBIE_STARVE = 10; // steps until a Zombie starves ~and converts back~
+constexpr char HUMAN_CH = 111;//72 "H"// ascii for Human
 constexpr char SPACE_CH = 45; // "-" ascii dash for empty elements
 constexpr char ZOMBIE_CH = 90;//90 "Z"// ascii for zombie
-constexpr int INTERVAL = 100; // millisecond pause between city steps
-constexpr int ITERATIONS = 5000; // max number of steps
+constexpr int INTERVAL = 300; // millisecond pause between city steps
+constexpr int ITERATIONS = 1000; // max number of steps
+
+constexpr char BUILDING_CH = 37; // %
+constexpr int BUILDING_STARTCOUNT = 30;
+constexpr int HUMAN_HIDE_TIME = 50; // turns spent hiding
+
 
 //Colors
 //0  = black				//9  = bright blue
@@ -32,5 +37,7 @@ constexpr int ITERATIONS = 5000; // max number of steps
 constexpr int HUMAN_COLOR = 3; // turquoise
 constexpr int ZOMBIE_COLOR = 14; // bright yellow
 constexpr int DASH_COLOR = 8; // pale white
+
+constexpr int BUILDING_COLOR = 4; // red
 
 #endif //ZOMBIES_GAMESPECS_H

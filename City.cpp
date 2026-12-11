@@ -5,7 +5,8 @@
 #include "City.h"
 #include "Organism.h"
 
-City::City() : grid{}, generation(0) {}
+City::City() : grid{}, generation(0) {
+}
 
 City::~City() {
     for (auto & row : grid) {
@@ -38,6 +39,41 @@ void City::setOrganism(Organism *organism, const int x, const int y) {
     }
 }
 
+void City::generateBuildings(const int count) {
+
+    std::uniform_int_distribution<> dist(0, GRIDSIZE - 1);
+
+    int placed = 0;
+
+    while (placed < count) {
+
+        const int x = dist(rng);
+        const int y = dist(rng);
+
+        if (grid[y][x] == nullptr && !buildings[y][x]) {
+
+            buildings[y][x] = true;
+            placed++;
+        }
+    }
+}
+
+
+bool City::hasBuilding(const int x, const int y) const {
+    if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE)
+        return false;
+
+    return buildings[y][x];
+}
+
+void City::setBuilding(const int x, const int y, const bool exists) {
+    if (x < 0 || x >= GRIDSIZE || y < 0 || y >= GRIDSIZE)
+        return;
+
+    buildings[y][x] = exists;
+}
+
+
 void City::step() {
     for (auto &row: grid) {
         for (const auto &cel: row) {
@@ -57,6 +93,7 @@ void City::reset() {
             }
         }
     }
+
 }
 
 int City::countType(const char type) {
@@ -83,25 +120,31 @@ static void setColor(const int c)
 
 std::ostream& operator<<(std::ostream& output, const City& city) {
 
-    for (auto & row : city.grid) {
-        for (const auto & cel : row) {
+    for (int y = 0; y < GRIDSIZE; y++) {
+        for (int x = 0; x < GRIDSIZE; x++) {
+
+            const Organism* cel = city.grid[y][x];
 
             output << ' ';
 
-            if (cel != nullptr) {
+            if (city.hasBuilding(x, y)) {
+                setColor(BUILDING_COLOR);
+                output << BUILDING_CH;
+            } else if (cel != nullptr) {
                 const char type = cel->getType();
 
                 if (type == ZOMBIE_CH) {
                     setColor(ZOMBIE_COLOR);
-                } else if (type == HUMAN_CH) {
+                }
+                else if (type == HUMAN_CH) {
                     setColor(HUMAN_COLOR);
                 }
-
-                output << (type);
+                output << type;
             } else {
                 setColor(DASH_COLOR);
                 output << SPACE_CH;
             }
+
             output << ' ';
         }
         output << '\n';

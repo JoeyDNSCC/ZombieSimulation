@@ -14,7 +14,9 @@ class City {
 
 protected:
     Organism* grid[GRIDSIZE][GRIDSIZE];
-    int generation; // number of ticks passed
+    bool buildings[GRIDSIZE][GRIDSIZE]{};
+
+    int generation;
     std::mt19937 rng{std::random_device{}()};
 
 public:
@@ -23,6 +25,11 @@ public:
 
     [[nodiscard]] Organism* getOrganism(int x, int y) const;
     void setOrganism(Organism* organism, int x, int y);
+
+    void generateBuildings(int count);
+    bool hasBuilding(int x, int y) const;
+    void setBuilding(int x, int y, bool exists);
+
 
     void step(); //includes all actions except reset, counting, and printing in this solution.
     void reset();
