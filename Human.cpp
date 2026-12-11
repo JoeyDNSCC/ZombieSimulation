@@ -20,7 +20,11 @@ Human::Human(City* city) : Organism(city) {
 }
 
 void Human::turn() {
-    move();
+    if (hiding) {
+        hide();
+    } else {
+        move();
+    }
     recruit();
     moved = true;
 }
@@ -51,7 +55,9 @@ void Human::move() {
             city->setOrganism(this, x, y);
             break;
         }
-
+    }
+    if (city->hasBuilding(x,y)) {
+        hiding = true;
     }
 }
 
@@ -86,5 +92,13 @@ void Human::recruit() {
             }
         }
 
+    }
+}
+
+void Human::hide() {
+    hideCounter++;
+    if (hideCounter >= HUMAN_HIDE_TIME) {
+        hiding = false;
+        hideCounter = 0;
     }
 }

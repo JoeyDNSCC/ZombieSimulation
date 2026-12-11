@@ -25,7 +25,8 @@ static void setBoard(City& city, const int numOrganisms) {
 
         do {
             startPosition = dist(gen);
-        } while (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr);
+        } while (city.getOrganism(startPosition % GRIDSIZE, startPosition / GRIDSIZE) != nullptr ||
+            city.hasBuilding(startPosition % GRIDSIZE, startPosition / GRIDSIZE));
 
         city.setOrganism(new organism(&city), startPosition % GRIDSIZE, startPosition / GRIDSIZE);
     }
@@ -36,7 +37,10 @@ int main() {
     auto previousTime = steady_clock::now();
     auto counter = milliseconds(0);
 
-    City city = City();
+    City city;
+
+    city.generateBuildings(BUILDING_STARTCOUNT);
+
     setBoard<Zombie>(city, ZOMBIE_STARTCOUNT);
     setBoard<Human>(city, HUMAN_STARTCOUNT);
 

@@ -37,7 +37,7 @@ void Zombie::turn() {
 
     bool eaten = false;
     for (const auto [organism, x, y]: targets) {
-        if (organism != nullptr && organism->getType() == HUMAN_CH) {
+        if (organism != nullptr && organism->getType() == HUMAN_CH && !city->hasBuilding(x, y)) {
             eat(x, y);
             eaten = true;
             break;
@@ -45,7 +45,7 @@ void Zombie::turn() {
     }
     if (!eaten) {
         for (const auto [organism, x, y]: targets) {
-            if (organism == nullptr) {
+            if (organism == nullptr && !city->hasBuilding(x, y)) {
                 move(x, y);
                 break;
             }
@@ -67,7 +67,7 @@ void Zombie::turn() {
         }
         ranges::shuffle(breedTargets, city->getRNG());
         for (const auto [organism, x, y]: breedTargets) {
-            if (organism != nullptr && organism->getType() == HUMAN_CH) {
+            if (organism != nullptr && organism->getType() == HUMAN_CH && !city->hasBuilding(x, y)) {
                 breed(x, y);
                 break;
             }
@@ -102,7 +102,8 @@ void Zombie::starve() {
     if (starveCounter < ZOMBIE_STARVE) {
         starveCounter ++;
     } else {
-        city->setOrganism(new Human(city), x, y);
+        city->setOrganism(nullptr, x, y);
+        //city->setOrganism(new Human(city), x, y);
         delete this;
     }
 }
